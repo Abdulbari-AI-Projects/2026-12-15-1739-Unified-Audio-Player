@@ -44,7 +44,9 @@ void main() {
         await _pumpFrames(tester, count: 4);
         await services.dispose();
         if (await tmpDir.exists()) {
-          await tmpDir.delete(recursive: true);
+          try {
+            await tmpDir.delete(recursive: true);
+          } catch (_) {}
         }
       });
 
@@ -101,6 +103,8 @@ void main() {
       await tester.enterText(find.byKey(const ValueKey('search_input')), 'نشيد');
       await _pumpFrames(tester);
       expect(find.textContaining('نَشِيدُ الْفَجْرِ'), findsOneWidget);
+      FocusManager.instance.primaryFocus?.unfocus();
+      await _pumpFrames(tester, count: 6);
 
       // Verify Library, Playlists, DSP Studio, Stats, Tools, Sync, Settings
       final isWide = find.byKey(const ValueKey('nav_dspStudio')).evaluate().isNotEmpty;
@@ -131,7 +135,10 @@ void main() {
         ]) {
           await tester.tap(find.byKey(const ValueKey('nav_more')));
           await _pumpFrames(tester, count: 10);
-          await tester.tap(find.byKey(ValueKey(moreKey)));
+          final target = find.byKey(ValueKey(moreKey));
+          await tester.ensureVisible(target);
+          await _pumpFrames(tester, count: 2);
+          await tester.tap(target);
           await _pumpFrames(tester, count: 10);
         }
       }

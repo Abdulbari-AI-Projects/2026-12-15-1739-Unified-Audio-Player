@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
@@ -111,7 +112,12 @@ class AudioConverterService {
       );
 
       try {
-        final proc = await Process.run('ffmpeg', args);
+        final proc = await Process.run(
+          'ffmpeg',
+          args,
+          stdoutEncoding: utf8,
+          stderrEncoding: utf8,
+        );
         if (proc.exitCode == 0 && File(outPath).existsSync()) {
           succeeded++;
           outputs.add(outPath);

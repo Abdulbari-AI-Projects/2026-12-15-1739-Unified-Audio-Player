@@ -99,15 +99,20 @@ void main() {
       expect(reExtracted.artwork!.bytes.length, equals(fakeCover.length));
 
       // Validate Ogg page integrity & tags with real ffprobe!
-      final probe = await Process.run('ffprobe', [
-        '-v',
-        'error',
-        '-show_format',
-        '-show_streams',
-        '-of',
-        'json',
-        opusPath,
-      ]);
+      final probe = await Process.run(
+        'ffprobe',
+        [
+          '-v',
+          'error',
+          '-show_format',
+          '-show_streams',
+          '-of',
+          'json',
+          opusPath,
+        ],
+        stdoutEncoding: utf8,
+        stderrEncoding: utf8,
+      );
       expect(probe.exitCode, equals(0), reason: probe.stderr.toString());
       expect(probe.stderr.toString().trim(), isEmpty);
       final probeJson = jsonDecode(probe.stdout as String) as Map<String, dynamic>;

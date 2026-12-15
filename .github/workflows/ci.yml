@@ -112,7 +112,10 @@ jobs:
           profile: pixel_6
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           disable-animations: true
-          script: flutter test integration_test/app_e2e_test.dart -d android
+          script: |
+            DEVICE_ID=$(adb devices | awk '/emulator-/{print $1; exit}')
+            echo "Running E2E on Android emulator device: ${DEVICE_ID:-emulator-5554}"
+            flutter test integration_test/app_e2e_test.dart -d "${DEVICE_ID:-emulator-5554}"
 
       - name: Upload Android Release APKs
         uses: actions/upload-artifact@v4
