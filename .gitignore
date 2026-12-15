@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.agy_scratch/
+.codex_scratch/
+__pycache__/
+*.pyc
+node_modules/
+*.tmp
+*.bak
+~$*
