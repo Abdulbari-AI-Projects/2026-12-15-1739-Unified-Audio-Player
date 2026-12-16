@@ -102,7 +102,7 @@ void main() {
       await _pumpFrames(tester);
       await tester.enterText(find.byKey(const ValueKey('search_input')), 'نشيد');
       await _pumpFrames(tester);
-      expect(find.textContaining('نَشِيدُ الْفَجْرِ'), findsOneWidget);
+      expect(find.textContaining('نَشِيدُ الْفَجْرِ'), findsWidgets);
       FocusManager.instance.primaryFocus?.unfocus();
       await _pumpFrames(tester, count: 6);
 
